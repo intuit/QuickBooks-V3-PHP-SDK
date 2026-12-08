@@ -118,11 +118,11 @@ class BaseCurl{
 
   /**
    * Close the resource connection to curl
-   * Remove the pointer after closed
+   * Dropping the last reference frees the handle. curl_close() has done
+   * nothing since PHP 8.0 and is deprecated in PHP 8.5.
   */
   public function close()
   {
-      curl_close($this->curl);
       $this->curl = null;
   }
 }
