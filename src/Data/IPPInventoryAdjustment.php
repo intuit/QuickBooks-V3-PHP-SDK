@@ -43,11 +43,60 @@ class IPPInventoryAdjustment
 	/**
 	 * @Definition 
 								Product: QBO
-								Description: When this property is set to true, the "Inventory Adjustment" is treated
-								as a notice-of-shipment or packing slip. This will cause the accounting engine to book
-								the revenue from the sale of the items. When this property is set, the SalesPrice property
-								must be provided. In order for correct accounting to occur SalesPrice (per item) amount
-								must match the sales amount on the sales transaction - but no validation of this occurs
+								Description: The date on the source document
+								(invoice, bill, check). Populated only for companies
+								with the "Allow mismatch between posting date and
+								document date" option enabled; absent otherwise.
+								When populated, always equals TxnDate. Exposed
+								alongside PostingDate so API clients can distinguish
+								"legacy company, feature never enabled" (both absent)
+								from "feature enabled, transaction deliberately
+								unposted" (DocumentDate populated, PostingDate absent).
+								AR/AP aging, due dates, terms, printing, bank
+								reconciliation, FX rate lookup and sales-tax period
+								continue to read TxnDate — the semantics of
+								DocumentDate and TxnDate are identical when
+								DocumentDate is populated.
+							
+	 * @xmlType element
+	 * @xmlNamespace http://schema.intuit.com/finance/v3
+	 * @xmlMinOccurs 0
+	 * @xmlName DocumentDate
+	 * @var string
+	 */
+	public $DocumentDate;
+	/**
+	 * @Definition 
+								Product: QBO
+								Description: The date this transaction posts to
+								the general ledger and determines its GL posting
+								period, distinct from TxnDate, the document date.
+								Only exposed for QBO Advanced and IES companies
+								with the "Allow mismatch between posting date and
+								document date" option enabled; otherwise this field
+								is hidden and PostingDate always matches TxnDate.
+								By default, PostingDate equals TxnDate; if TxnDate
+								falls in a closed period, PostingDate automatically
+								rolls forward to the first day of the next open period.
+								Once a transaction's PostingDate falls in a closed
+								period, no GL-impacting edit is permitted without
+								explicitly reopening that period.
+							
+	 * @xmlType element
+	 * @xmlNamespace http://schema.intuit.com/finance/v3
+	 * @xmlMinOccurs 0
+	 * @xmlName PostingDate
+	 * @var string
+	 */
+	public $PostingDate;
+	/**
+	 * @Definition 
+								Product: QBO
+								Description: When this property is set to true, the "Inventory Adjustment" is treated 
+								as a notice-of-shipment or packing slip. This will cause the accounting engine to book 
+								the revenue from the sale of the items. When this property is set, the SalesPrice property 
+								must be provided. In order for correct accounting to occur SalesPrice (per item) amount 
+								must match the sales amount on the sales transaction - but no validation of this occurs 
 								within the accounting engine.
 							
 	 * @xmlType element
@@ -75,9 +124,9 @@ class IPPInventoryAdjustment
 	public $AdjustAccountRef;
 	/**
 	 * @Definition 
-								Product: QBO
-								Description: Customer Reference
-							
+							   Product: QBO
+							   Description: Customer Reference
+					       
 	 * @xmlType element
 	 * @xmlNamespace http://schema.intuit.com/finance/v3
 	 * @xmlMinOccurs 0

@@ -75,6 +75,55 @@ class IPPInvoice
 	/**
 	 * @Definition 
 								Product: QBO
+								Description: The date on the source document
+								(invoice, bill, check). Populated only for companies
+								with the "Allow mismatch between posting date and
+								document date" option enabled; absent otherwise.
+								When populated, always equals TxnDate. Exposed
+								alongside PostingDate so API clients can distinguish
+								"legacy company, feature never enabled" (both absent)
+								from "feature enabled, transaction deliberately
+								unposted" (DocumentDate populated, PostingDate absent).
+								AR/AP aging, due dates, terms, printing, bank
+								reconciliation, FX rate lookup and sales-tax period
+								continue to read TxnDate — the semantics of
+								DocumentDate and TxnDate are identical when
+								DocumentDate is populated.
+							
+	 * @xmlType element
+	 * @xmlNamespace http://schema.intuit.com/finance/v3
+	 * @xmlMinOccurs 0
+	 * @xmlName DocumentDate
+	 * @var string
+	 */
+	public $DocumentDate;
+	/**
+	 * @Definition 
+								Product: QBO
+								Description: The date this transaction posts to
+								the general ledger and determines its GL posting
+								period, distinct from TxnDate, the document date.
+								Only exposed for QBO Advanced and IES companies
+								with the "Allow mismatch between posting date and
+								document date" option enabled; otherwise this field
+								is hidden and PostingDate always matches TxnDate.
+								By default, PostingDate equals TxnDate; if TxnDate
+								falls in a closed period, PostingDate automatically
+								rolls forward to the first day of the next open period.
+								Once a transaction's PostingDate falls in a closed
+								period, no GL-impacting edit is permitted without
+								explicitly reopening that period.
+							
+	 * @xmlType element
+	 * @xmlNamespace http://schema.intuit.com/finance/v3
+	 * @xmlMinOccurs 0
+	 * @xmlName PostingDate
+	 * @var string
+	 */
+	public $PostingDate;
+	/**
+	 * @Definition 
+								Product: QBO
 								Description: Amount in deposit
 								against the Invoice. Supported for Invoice only.
 							
@@ -198,7 +247,7 @@ class IPPInvoice
 	/**
 	 * @Definition 
 								Product: QBO
-								Description: Use of Invoice of a transaction which is required by CFDI4.0 in Mexico.
+								Description: Use of Invoice of a transaction which is required by CFDI4.0 in Mexico. 
 								Visit http://omawww.sat.gob.mx/tramitesyservicios/Paginas/anexo_20_version3-3.htm and find the catalogues that contain the accepted values of cfdiUse.
 							
 	 * @xmlType element
@@ -211,7 +260,7 @@ class IPPInvoice
 	/**
 	 * @Definition 
 								Product: QBO
-								Description: Exportation type of a transaction which is required by CFDI4.0 in Mexico.
+								Description: Exportation type of a transaction which is required by CFDI4.0 in Mexico. 
 								Visit http://omawww.sat.gob.mx/tramitesyservicios/Paginas/anexo_20_version3-3.htm and find the catalogues that contain the accepted values of Exportation.
 							
 	 * @xmlType element
@@ -224,7 +273,7 @@ class IPPInvoice
 	/**
 	 * @Definition 
 								Product: QBO
-								Description: Global invoice data of a transaction which is required by CFDI4.0 in Mexico.
+								Description: Global invoice data of a transaction which is required by CFDI4.0 in Mexico. 
 							
 	 * @xmlType element
 	 * @xmlNamespace http://schema.intuit.com/finance/v3
@@ -449,7 +498,7 @@ class IPPInvoice
 	 * @Definition 
 								Product: QBO
 								Description: Retainage accounting summary for the invoice.
-								This is a system-derived accounting entry, not a user-facing
+                                This is a system-derived accounting entry, not a user-facing
 								form line.
 							
 	 * @xmlType element

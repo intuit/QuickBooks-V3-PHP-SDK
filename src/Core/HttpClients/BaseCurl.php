@@ -122,7 +122,8 @@ class BaseCurl{
   */
   public function close()
   {
-      curl_close($this->curl);
-      $this->curl = null;
+    // curl_close() is a no-op since PHP 8.0 and deprecated in 8.5; releasing the
+    // CurlHandle reference frees it.
+    $this->curl = null;
   }
 }
