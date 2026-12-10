@@ -81,7 +81,10 @@ class IPPTransaction
 								the date when the transaction is created in the system. [br
 								/]For "posting" transactions, this is the posting date that
 								affects the financial statements. If the date is not supplied,
-								the current date on the server is used.
+								the current date on the server is used. For QBO Advanced and
+								IES companies with posting-date separation enabled, PostingDate,
+								not TxnDate, determines the GL posting period; see PostingDate
+								and DocumentDate on posting transaction types.
 								Description: QBW: The
 								nominal, user entered, date of the transaction. [br /]Often, but
 								not required to be, the date the transaction was created in the
@@ -327,8 +330,8 @@ class IPPTransaction
 	public $Tag;
 	/**
 	 * @Definition 
-								Product: QBO
-								Description: Details of the Approval Status for current transaction in QBO workflows.
+                                    Product: QBO
+                                    Description: Details of the Approval Status for current transaction in QBO workflows.
 							
 	 * @xmlType element
 	 * @xmlNamespace http://schema.intuit.com/finance/v3
@@ -379,10 +382,10 @@ class IPPTransaction
 	public $ProjectRef;
 	/**
 	 * @Definition 
-								Product: ALL
-								Description: Project Estimate identifier
-								The amount or equivalent paid or charged for a product/service
-							
+                                Product: ALL
+                                Description: Project Estimate identifier
+                                The amount or equivalent paid or charged for a product/service
+                            
 	 * @xmlType element
 	 * @xmlNamespace http://schema.intuit.com/finance/v3
 	 * @xmlMinOccurs 0
@@ -392,10 +395,10 @@ class IPPTransaction
 	public $TotalCostAmount;
 	/**
 	 * @Definition 
-								Product: ALL
-								Description: Project Estimate identifier
-								The amount or equivalent paid or charged for a product/service when using multi-currency
-							
+                                Product: ALL
+                                Description: Project Estimate identifier
+                                The amount or equivalent paid or charged for a product/service when using multi-currency
+                            
 	 * @xmlType element
 	 * @xmlNamespace http://schema.intuit.com/finance/v3
 	 * @xmlMinOccurs 0

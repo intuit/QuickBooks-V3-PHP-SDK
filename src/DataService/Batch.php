@@ -186,7 +186,7 @@ class Batch
         $batchItem = new IPPBatchItemRequest();
         $batchItem->Query = $query;
         $batchItem->bId = $id;
-        $batchItem->operationSpecified = true;
+        // $batchItem->operationSpecified = true;
         //$batchItem->ItemElementName = ItemChoiceType6::Query;
         $this->batchRequests[] = $batchItem;
     }
@@ -227,7 +227,7 @@ class Batch
          $batchItem->IntuitObject = $entity;
          $batchItem->bId = $id;
          $batchItem->operation = $operation;
-         $batchItem->operationSpecified = true;
+        //  $batchItem->operationSpecified = true;
          if ($optionsData !== null) {
              $batchItem->optionsData = $optionsData;
          }
@@ -553,6 +553,13 @@ class Batch
               case "QueryResponse":
                   $result->responseType = UtilityConstants::Query;
                   $queryResult = array();
+                  //handle count(*) case, for example Select count(*) from Invoice, same as non-batch Query
+                  $attributes = $oneXmlObj->QueryResponse->attributes();
+                  if (isset($attributes['totalCount']) && !isset($attributes['startPosition']) && !isset($attributes['maxResults'])) {
+                      $result->entity = (int) $attributes['totalCount'];
+                      $result->successFlagOn();
+                      break;
+                  }
                   foreach ($oneXmlObj->QueryResponse->children() as $oneResponse) {
                       $oneEntity = $this->responseSerializer->Deserialize('<RestResponse>'.$oneResponse->asXML().'</RestResponse>');
                       $queryResult = array_merge($queryResult, $oneEntity);
